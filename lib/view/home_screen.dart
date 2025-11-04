@@ -67,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       labelText: "Write task",
                       border: OutlineInputBorder(),
                     ),
-                    //form validate here ------------------------------------------------------------------------------------------>
+                    //form validate here ------------------------------------------------------------------------------------->
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return "Please enter a task";
@@ -78,6 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 actions: [
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       ElevatedButton(
@@ -117,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         child: Icon(Icons.add),
       ),
-      //the body starts here ----------------------------------------------------------------------------------------------------->
+      //the body starts here ------------------------------------------------------------------------------------------------->
       body: SafeArea(
         child: Consumer<TaskProvider>(
           builder: (context, taskProvider, child) {
@@ -131,7 +132,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }
             return Column(
               children: [
-                //total task count shows here------------------------------------------------------------------------------------->
+                //total task count shows here--------------------------------------------------------------------------------->
                 Padding(
                   padding: const EdgeInsets.all(20),
                   child: Row(
@@ -163,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                 ),
-                //tasks show here------------------------------------------------------------------------------------------------->
+                //tasks show here--------------------------------------------------------------------------------------------->
                 Expanded(
                   child: ListView.builder(
                     itemCount: taskProvider.tasks.length,
@@ -177,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 : TextDecoration.none,
                           ),
                         ),
-                        //status of task shows here-------------------------------------------------------------------------------->
+                        //status of task shows here--------------------------------------------------------------------------->
                         leading: Checkbox(
                           value: taskProvider.tasks[index].isCompleted,
                           activeColor: Colors.green,
@@ -188,7 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            //edit button is here----------------------------------------------------------------------------------->
+                            //edit button is here----------------------------------------------------------------------------->
                             IconButton(
                               icon: Icon(Icons.edit, color: Colors.blue),
                               onPressed: () {
@@ -268,7 +269,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 );
                               },
                             ),
-                            //delete button goes here--------------------------------------------------------------------------------->
+                            //delete button goes here------------------------------------------------------------------------->
                             IconButton(
                               icon: Icon(Icons.delete, color: Colors.red),
                               onPressed: () {

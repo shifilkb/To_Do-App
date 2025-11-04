@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 //imported task model page
 import 'package:to_do_app/model/task_model.dart';
 
-//theme provider is here------------------------------------------------------------------------------------------------------->
+//theme provider is here------------------------------------------------------------------------------------------------------>
 class ThemeProvider with ChangeNotifier {
   bool _isDark = false;
   bool get isDark => _isDark;
@@ -12,7 +12,7 @@ class ThemeProvider with ChangeNotifier {
   }
 }
 
-//task provider is here---------------------------------------------------------------------------------------------------------->
+//task provider is here------------------------------------------------------------------------------------------------------->
 class TaskProvider with ChangeNotifier {
   final taskController = TextEditingController();
   final List<Task> _task = [];
@@ -21,25 +21,25 @@ class TaskProvider with ChangeNotifier {
   int get pendingTaskCount => _task.where((t) => !t.isCompleted).length;
 
 
-  //task adding here---------------------------------------------------------------------------------------------------------------->
+  //task adding here---------------------------------------------------------------------------------------------------------->
   void addTask(String title) {
     _task.insert(0, Task(title));
     notifyListeners();
   }
 
-  //task deleteing here-------------------------------------------------------------------------------------------------------------->
+  //task deleteing here------------------------------------------------------------------------------------------------------->
   void removeTask(int index) {
     _task.removeAt(index);
     notifyListeners();
   }
 
-  //task update here------------------------------------------------------------------------------------------------------------------>
+  //task update here---------------------------------------------------------------------------------------------------------->
   void updateTask(int index, String newTitle) {
     _task[index].title = newTitle;
     notifyListeners();
   }
 
-  //task status is here---------------------------------------------------------------------------------------------------------------->
+  //task status is here------------------------------------------------------------------------------------------------------->
   void toggleStatus(int index) {
     _task[index].isCompleted = !_task[index].isCompleted;
     notifyListeners();
